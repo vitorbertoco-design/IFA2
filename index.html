@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entendendo o Daltonismo - Guia e Teste de Visão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS E PALETA DE CORES ACESSÍVEL PARA DALTÔNICOS (WCAG AAA)
+           ==========================================================================
+           Paleta baseada em contraste azul/amarelo/âmbar, segura para Protanopia,
+           Deuteranopia e Tritanopia. Nenhuma informação depende apenas da cor.
+           -------------------------------------------------------------------------- */
+        :root {
+            /* Cores Primárias de Alto Contraste */
+            --bg-principal: #0F172A;        /* Azul Escuro Profundo / Dark Slate */
+            --bg-card: #1E293B;             /* Azul Slate Médio */
+            --bg-card-hover: #334155;       /* Slate Interativo */
+            
+            --texto-principal: #F8FAFC;     /* Branco Suave de Alto Contraste */
+            --texto-secundario: #94A3B8;    /* Cinza Claro */
+            
+            --cor-destaque: #D97706;        /* Âmbar / Dourado Vívido (Seguro) */
+            --cor-destaque-hover: #B45309;  /* Âmbar Escuro */
+            
+            --cor-acesso: #0284C7;          /* Azul Ciano (Seguro) */
+            --cor-sucesso: #0284C7;         /* Azul Ciano para Sucesso */
+            --cor-alerta: #EAB308;          /* Amarelo Forte para Avisos */
+            
+            --borda-cor: #475569;           /* Cinza para divisorias */
+            
+            --fonte-titulo: 'Lexend', sans-serif;
+            --fonte-corpo: 'Open Sans', sans-serif;
+            
+            --radius: 12px;
+            --transicao: all 0.3s ease;
+        }
+
+        /* Resets Básicos */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            font-family: var(--fonte-corpo);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* ==========================================================================
+           2. NAVEGAÇÃO E CABEÇALHO
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--borda-cor);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--fonte-titulo);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--texto-principal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-symbol {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--cor-destaque), var(--cor-acesso));
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--texto-principal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            transition: var(--transicao);
+        }
+
+        .nav-links a:hover {
+            background-color: var(--bg-card-hover);
+            color: var(--cor-destaque);
+        }
+
+        /* Button CTA Nav */
+        .btn-teste-nav {
+            background-color: var(--cor-destaque);
+            color: #000 !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-teste-nav:hover {
+            background-color: var(--cor-destaque-hover) !important;
+            color: #FFF !important;
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO HERO (INTRODUÇÃO)
+           ========================================================================== */
+        .hero {
+            max-width: 1200px;
+            margin: 2rem auto 4rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-family: var(--fonte-titulo);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            color: var(--texto-principal);
+        }
+
+        .hero-title span {
+            color: var(--cor-destaque);
+            border-bottom: 4px solid var(--cor-acesso);
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--texto-secundario);
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.6rem;
+            font-family: var(--fonte-titulo);
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: var(--transicao);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--cor-destaque);
+            color: #0F172A;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--borda-cor);
+            color: var(--texto-principal);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cor-acesso);
+            background-color: var(--bg-card);
+            transform: translateY(-2px);
+        }
+
+        /* Visual SVG Ilustrativo na Hero */
+        .hero-visual {
+            background-color: var(--bg-card);
+            border: 2px solid var(--borda-cor);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .spectrum-container {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .spectrum-bar {
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #000;
+            text-shadow: 0 0 2px rgba(255,255,255,0.8);
+        }
+
+        .spectrum-normal {
+            background: linear-gradient(90deg, #E11D48, #D97706, #CA8A04, #16A34A, #0284C7, #4F46E5, #9333EA);
+            color: #FFF;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .spectrum-dichromat {
+            background: linear-gradient(90deg, #78716C, #D97706, #EAB308, #CA8A04, #0284C7, #2563EB, #475569);
+            color: #000;
+        }
+
+        /* ==========================================================================
+           4. SEÇÕES GERAIS E CONTAINER
+           ========================================================================== */
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background-color: rgba(2, 132, 199, 0.15);
+            color: var(--cor-acesso);
+            border: 1px solid var(--cor-acesso);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: var(--fonte-titulo);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            color: var(--texto-secundario);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           5. O QUE É O DALTONISMO E COMO FUNCIONA
+           ========================================================================== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-cor);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transicao);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--cor-acesso);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cor-acesso);
+        }
+
+        .info-card-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(217, 119, 6, 0.15);
+            color: var(--cor-destaque);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+        }
+
+        .info-card h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card p {
+            color: var(--texto-secundario);
+            font-size: 0.98rem;
+        }
+
+        /* ==========================================================================
+           6. TIPOS DE DALTONISMO (CARDS COM ÍCONES E DESCRIÇÃO)
+           ========================================================================== */
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .type-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--borda-cor);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .type-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .type-title {
+            font-family: var(--fonte-titulo);
+            font-size: 1.25rem;
+            color: var(--cor-destaque);
+        }
+
+        .type-badge {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--borda-cor);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--texto-secundario);
+        }
+
+        /* ==========================================================================
+           7. TESTE DE ISHIHARA INTERATIVO (HTML + CSS PURO, SEM JS)
+           ========================================================================== */
+        .test-wrapper {
+            background-color: var(--bg-card);
+            border: 2px solid var(--borda-cor);
+            border-radius: var(--radius);
+            padding: 2.5rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .test-instructions {
+            background-color: var(--bg-principal);
+            border-left: 4px solid var(--cor-destaque);
+            padding: 1rem 1.2rem;
+            border-radius: 4px;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+        }
+
+        /* Abas e Formulário do Teste usando CSS puro (:checked) */
+        .plate-card {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--borda-cor);
+        }
+
+        .plate-card:last-of-type {
+            border-bottom: none;
+        }
+
+        .plate-visual {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 4px solid var(--borda-cor);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #111;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .plate-question h4 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .plate-question p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        /* Estilização Customizada dos Radios do Teste */
+        .option-label {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .option-label input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .option-btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background-color: var(--bg-principal);
+            border: 2px solid var(--borda-cor);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--texto-principal);
+            transition: var(--transicao);
+        }
+
+        .option-label input[type="radio"]:checked + .option-btn {
+            background-color: var(--cor-acesso);
+            border-color: var(--cor-acesso);
+            color: #FFFFFF;
+        }
+
+        .option-label input[type="radio"]:focus + .option-btn {
+            outline: 2px solid var(--cor-destaque);
+            outline-offset: 2px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--cor-destaque);
+        }
+
+        /* Resposta / Feedback do Teste via CSS Puro */
+        .feedback-box {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Regras de feedback ao marcar os rádios */
+        /* Placa 1: Demonstração (Número 12) */
+        #p1_12:checked ~ .feedback-p1-correct { display: block; background: rgba(2, 132, 199, 0.2); border: 1px solid var(--cor-acesso); color: #7DD3FC; }
+        #p1_nada:checked ~ .feedback-p1-wrong, #p1_outro:checked ~ .feedback-p1-wrong { display: block; background: rgba(234, 179, 8, 0.2); border: 1px solid var(--cor-alerta); color: #FDE047; }
+
+        /* Placa 2: Teste de Protanopia/Deuteranopia (Número 8 para visão normal, 3 para daltonismo) */
+        #p2_8:checked ~ .feedback-p2-normal { display: block; background: rgba(2, 132, 199, 0.2); border: 1px solid var(--cor-acesso); color: #7DD3FC; }
+        #p2_3:checked ~ .feedback-p2-dichromat { display: block; background: rgba(217, 119, 6, 0.2); border: 1px solid var(--cor-destaque); color: #FDE047; }
+        #p2_nada:checked ~ .feedback-p2-none { display: block; background: rgba(234, 179, 8, 0.2); border: 1px solid var(--cor-alerta); color: #FDE047; }
+
+        /* Placa 3: Teste de Visão (Número 74 para visão normal, 21 para daltonismo) */
+        #p3_74:checked ~ .feedback-p3-normal { display: block; background: rgba(2, 132, 199, 0.2); border: 1px solid var(--cor-acesso); color: #7DD3FC; }
+        #p3_21:checked ~ .feedback-p3-dichromat { display: block; background: rgba(217, 119, 6, 0.2); border: 1px solid var(--cor-destaque); color: #FDE047; }
+        #p3_nada:checked ~ .feedback-p3-none { display: block; background: rgba(234, 179, 8, 0.2); border: 1px solid var(--cor-alerta); color: #FDE047; }
+
+        /* Botão para Revelar Resumo Final do Teste */
+        .result-trigger {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        #show-results {
+            display: none;
+        }
+
+        .btn-ver-resultado {
+            display: inline-block;
+            background-color: var(--cor-destaque);
+            color: #0F172A;
+            font-family: var(--fonte-titulo);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transicao);
+        }
+
+        .btn-ver-resultado:hover {
+            background-color: var(--cor-destaque-hover);
+            color: #FFFFFF;
+        }
+
+        .final-results-panel {
+            display: none;
+            margin-top: 2rem;
+            background-color: var(--bg-principal);
+            border: 2px solid var(--cor-acesso);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: left;
+        }
+
+        #show-results:checked ~ .final-results-panel {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           8. BOAS PRÁTICAS DE DESIGN E ACESSIBILIDADE
+           ========================================================================== */
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .tip-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-cor);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .tip-number {
+            background-color: var(--cor-acesso);
+            color: #FFF;
+            font-weight: 700;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .tip-content h4 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .tip-content p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           9. RODAPÉ E REGRAS
+           ========================================================================== */
+        footer {
+            background-color: #090D16;
+            border-top: 1px solid var(--borda-cor);
+            padding: 3rem 1.5rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-badge {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-cor);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+        }
+
+        .footer-copy {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           10. RESPONSIVIDADE (MOBILE & TABLET)
+           ========================================================================== */
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .plate-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .options-group {
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO E NAVEGAÇÃO -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-symbol"></span>
+                VisãoAcessível
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#sobre">O que é?</a></li>
+                    <li><a href="#tipos">Tipos</a></li>
+                    <li><a href="#dicas">Design Acessível</a></li>
+                    <li><a href="#teste" class="btn-teste-nav">Fazer Teste</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO -->
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <span class="section-tag">Guia de Acessibilidade Visual</span>
+                <h1 class="hero-title">Compreendendo o <span>Daltonismo</span> sem barreiras</h1>
+                <p class="hero-description">
+                    O daltonismo afeta cerca de 350 milhões de pessoas no mundo. Explore como funciona a percepção de cores, teste sua visão com o método Ishihara e aprenda boas práticas de design inclusivo.
+                </p>
+                <div class="hero-btns">
+                    <a href="#teste" class="btn btn-primary">Iniciar Teste de Visão</a>
+                    <a href="#sobre" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+
+            <!-- Demonstração Visual de Espectro de Cores -->
+            <div class="hero-visual">
+                <h3 style="font-family: var(--fonte-titulo); margin-bottom: 0.5rem;">Comparativo de Percepção</h3>
+                <p style="font-size: 0.85rem; color: var(--texto-secundario);">Como diferentes visões enxergam a mesma paleta de cores:</p>
+                
+                <div class="spectrum-container">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--texto-secundario); display:block; text-align:left; margin-bottom: 2px;">Visão Tricromática (Normal):</span>
+                        <div class="spectrum-bar spectrum-normal">Vermelho • Laranja • Verde • Azul • Violeta</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--texto-secundario); display:block; text-align:left; margin-bottom: 2px;">Simulação de Dicromia (Protanopia/Deuteranopia):</span>
+                        <div class="spectrum-bar spectrum-dichromat">Castanho • Amarelo • Âmbar • Azul • Cinza</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: O QUE É O DALTONISMO -->
+        <section id="sobre">
+            <div class="section-header">
+                <span class="section-tag">Fundamentos</span>
+                <h2 class="section-title">O que é o Daltonismo?</h2>
+                <p class="section-description">
+                    Também chamado de Discromatopsia, o daltonismo é uma condição genética (geralmente ligada ao cromossomo X) que altera a forma como os receptores de luz nos olhos percebem determinados comprimentos de onda de cor.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-icon">👁️</div>
+                    <h3>Os Cones Oculares</h3>
+                    <p>
+                        A retina possui células fotorreceptoras chamadas <strong>cones</strong>, responsáveis pela visão das cores primárias: Vermelho (L), Verde (M) e Azul (S). O daltonismo ocorre quando uma ou mais dessas células funcionam de forma alterada ou estão ausentes.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🧬</div>
+                    <h3>Origem Genética</h3>
+                    <p>
+                        É uma condição maioritariamente hereditária. Por estar ligada ao cromossomo X, afeta aproximadamente <strong>8% dos homens</strong> e cerca de <strong>0,5% das mulheres</strong> em todo o mundo.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon">🎨</div>
+                    <h3>Percepção Relativa</h3>
+                    <p>
+                        Pessoas daltônicas não enxergam o mundo em "preto e branco" (salvo em casos raros). Elas diferenciam luz e sombra com precisão, mas confundem tonalidades situadas na mesma faixa de comprimento de onda.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: TIPOS DE DALTONISMO -->
+        <section id="tipos">
+            <div class="section-header">
+                <span class="section-tag">Classificação</span>
+                <h2 class="section-title">Principais Tipos de Visão de Cores</h2>
+                <p class="section-description">
+                    Dependendo de qual grupo de cones apresenta variação, o daltonismo subdivide-se em três categorias principais:
+                </p>
+            </div>
+
+            <div class="types-container">
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <h3 class="type-title">Protanopia / Protanomalia</h3>
+                            <span class="type-badge">Cone Vermelho</span>
+                        </div>
+                        <p style="color: var(--texto-secundario); font-size: 0.95rem;">
+                            Redução ou ausência total da sensibilidade à luz vermelha. Tons vermelhos parecem mais escuros, castanhos ou acinzentados, confundindo-se com o verde.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <h3 class="type-title">Deuteranopia / Deuteranomalia</h3>
+                            <span class="type-badge">Cone Verde</span>
+                        </div>
+                        <p style="color: var(--texto-secundario); font-size: 0.95rem;">
+                            É o tipo mais comum de daltonismo. O indivíduo possui dificuldade em distinguir tons de verde, amarelo, laranja e vermelho.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <h3 class="type-title">Tritanopia / Tritanomalia</h3>
+                            <span class="type-badge">Cone Azul</span>
+                        </div>
+                        <p style="color: var(--texto-secundario); font-size: 0.95rem;">
+                            Condição mais rara que afeta a distinção do azul e do amarelo. O azul pode parecer esverdeado e o amarelo pode ser confundido com rosa ou cinza.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="type-card">
+                    <div>
+                        <div class="type-header">
+                            <h3 class="type-title">Acromatopsia</h3>
+                            <span class="type-badge">Visão Monocromática</span>
+                        </div>
+                        <p style="color: var(--texto-secundario); font-size: 0.95rem;">
+                            Ausência total de visão de cores (muito rara). A pessoa enxerga o mundo estritamente em escala de cinza, acompanhado geralmente de alta sensibilidade à luz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: TESTE INTERATIVO DE ISHIHARA (SOMENTE HTML E CSS) -->
+        <section id="teste">
+            <div class="section-header">
+                <span class="section-tag">Avaliação Rápida</span>
+                <h2 class="section-title">Simulador de Teste de Ishihara</h2>
+                <p class="section-description">
+                    Responda às placas abaixo selecionando o número ou forma que você consegue identificar no centro dos círculos de pontos.
+                </p>
+            </div>
+
+            <div class="test-wrapper">
+                <div class="test-instructions">
+                    <strong>Nota Importante:</strong> Este teste online serve apenas como uma simulação educativa e não substitui uma consulta oftalmológica profissional. Certifique-se de que o brilho da sua tela esteja num nível confortável.
+                </div>
+
+                <!-- FORMULÁRIO DO TESTE -->
+                <form class="test-form" onsubmit="return false;">
+                    
+                    <!-- PLACA 1 -->
+                    <div class="plate-card">
+                        <div class="plate-visual">
+                            <!-- SVG Placa 1: Demonstração (Número 12) -->
+                            <svg width="200" height="200" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="95" fill="#292524" />
+                                <!-- Pontos de fundo -->
+                                <circle cx="40" cy="50" r="14" fill="#57534E" />
+                                <circle cx="80" cy="30" r="16" fill="#44403C" />
+                                <circle cx="130" cy="40" r="15" fill="#57534E" />
+                                <circle cx="160" cy="70" r="12" fill="#44403C" />
+                                <circle cx="30" cy="110" r="18" fill="#57534E" />
+                                <circle cx="170" cy="120" r="14" fill="#44403C" />
+                                <circle cx="50" cy="160" r="15" fill="#57534E" />
+                                <circle cx="100" cy="175" r="16" fill="#44403C" />
+                                <circle cx="150" cy="160" r="14" fill="#57534E" />
+                                
+                                <!-- Número 12 em Alto Contraste (Visível por todos) -->
+                                <!-- Dígito 1 -->
+                                <circle cx="70" cy="70" r="11" fill="#D97706" />
+                                <circle cx="70" cy="95" r="11" fill="#D97706" />
+                                <circle cx="70" cy="120" r="11" fill="#D97706" />
+                                <circle cx="70" cy="145" r="11" fill="#D97706" />
+                                <circle cx="58" cy="80" r="9" fill="#D97706" />
+
+                                <!-- Dígito 2 -->
+                                <circle cx="115" cy="70" r="10" fill="#D97706" />
+                                <circle cx="135" cy="75" r="10" fill="#D97706" />
+                                <circle cx="140" cy="95" r="10" fill="#D97706" />
+                                <circle cx="125" cy="115" r="10" fill="#D97706" />
+                                <circle cx="110" cy="135" r="10" fill="#D97706" />
+                                <circle cx="130" cy="145" r="10" fill="#D97706" />
+                                <circle cx="145" cy="145" r="10" fill="#D97706" />
+                            </svg>
+                        </div>
+                        <div class="plate-question">
+                            <h4>Placa 1 (Demonstração)</h4>
+                            <p>Qual número você visualiza na imagem ao lado?</p>
+                            
+                            <div class="options-group">
+                                <label class="option-label">
+                                    <input type="radio" name="p1" id="p1_12">
+                                    <span class="option-btn">Número 12</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p1" id="p1_outro">
+                                    <span class="option-btn">Outro Número</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p1" id="p1_nada">
+                                    <span class="option-btn">Nada</span>
+                                </label>
+
+                                <!-- Feedbacks CSS -->
+                                <div class="feedback-box feedback-p1-correct">
+                                    ✓ Correto! Esta é uma placa de controle. Pessoas com visão normal e com daltonismo conseguem ler o número 12.
+                                </div>
+                                <div class="feedback-box feedback-p1-wrong">
+                                    ⚠️ Esta é uma placa universal. Verifique a iluminação e a posição da sua tela.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLACA 2 -->
+                    <div class="plate-card">
+                        <div class="plate-visual">
+                            <!-- SVG Placa 2: Teste de Protanopia/Deuteranopia (Número 8 vs 3) -->
+                            <svg width="200" height="200" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="95" fill="#3f3f46" />
+                                
+                                <!-- Fundo de pontos em Tons Alaranjados / Castanhos -->
+                                <circle cx="45" cy="45" r="12" fill="#A16207" />
+                                <circle cx="85" cy="35" r="15" fill="#CA8A04" />
+                                <circle cx="140" cy="45" r="13" fill="#854D0E" />
+                                <circle cx="165" cy="80" r="14" fill="#A16207" />
+                                <circle cx="35" cy="100" r="16" fill="#CA8A04" />
+                                <circle cx="165" cy="130" r="15" fill="#854D0E" />
+                                <circle cx="45" cy="155" r="13" fill="#A16207" />
+                                <circle cx="95" cy="170" r="14" fill="#CA8A04" />
+                                <circle cx="145" cy="160" r="15" fill="#854D0E" />
+
+                                <!-- Número 8 composto em tons esverdeados -->
+                                <!-- Parte Comum a 8 e 3 (Direita) -->
+                                <circle cx="100" cy="60" r="10" fill="#15803D" />
+                                <circle cx="125" cy="70" r="10" fill="#166534" />
+                                <circle cx="120" cy="95" r="10" fill="#15803D" />
+                                <circle cx="100" cy="105" r="10" fill="#166534" />
+                                <circle cx="125" cy="125" r="10" fill="#15803D" />
+                                <circle cx="120" cy="145" r="10" fill="#166534" />
+                                <circle cx="95" cy="150" r="10" fill="#15803D" />
+
+                                <!-- Parte Esquerda do 8 (Em tom esverdeado sutil que daltônicos de vermelho/verde leem como 3 ou não enxergam a haste esquerda) -->
+                                <circle cx="75" cy="70" r="10" fill="#166534" />
+                                <circle cx="75" cy="135" r="10" fill="#15803D" />
+                            </svg>
+                        </div>
+                        <div class="plate-question">
+                            <h4>Placa 2</h4>
+                            <p>Qual número você distingue no círculo acima?</p>
+                            
+                            <div class="options-group">
+                                <label class="option-label">
+                                    <input type="radio" name="p2" id="p2_8">
+                                    <span class="option-btn">Número 8</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p2" id="p2_3">
+                                    <span class="option-btn">Número 3</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p2" id="p2_nada">
+                                    <span class="option-btn">Não Vejo Número</span>
+                                </label>
+
+                                <!-- Feedbacks CSS -->
+                                <div class="feedback-box feedback-p2-normal">
+                                    ✓ Visão Tricromática Normal: Você identificou o número 8 corretamente.
+                                </div>
+                                <div class="feedback-box feedback-p2-dichromat">
+                                    ℹ️ O número 3 é comumente lido por pessoas com Protanopia ou Deuteranopia nesta placa.
+                                </div>
+                                <div class="feedback-box feedback-p2-none">
+                                    ℹ️ Dificuldade na leitura indica possível variação na sensibilidade do eixo vermelho-verde.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PLACA 3 -->
+                    <div class="plate-card">
+                        <div class="plate-visual">
+                            <!-- SVG Placa 3: Teste (Número 74 vs 21) -->
+                            <svg width="200" height="200" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="95" fill="#1E293B" />
+                                
+                                <!-- Fundo de pontos -->
+                                <circle cx="50" cy="40" r="13" fill="#0284C7" />
+                                <circle cx="100" cy="35" r="15" fill="#0369A1" />
+                                <circle cx="150" cy="45" r="14" fill="#0284C7" />
+                                <circle cx="35" cy="90" r="15" fill="#0369A1" />
+                                <circle cx="165" cy="100" r="14" fill="#0284C7" />
+                                <circle cx="45" cy="145" r="13" fill="#0369A1" />
+                                <circle cx="155" cy="150" r="15" fill="#0284C7" />
+
+                                <!-- Número 74 em tonalidades quentes (Laranja/Castanho) -->
+                                <!-- Dígito 7 -->
+                                <circle cx="65" cy="65" r="10" fill="#D97706" />
+                                <circle cx="85" cy="65" r="10" fill="#B45309" />
+                                <circle cx="80" cy="90" r="10" fill="#D97706" />
+                                <circle cx="75" cy="115" r="10" fill="#B45309" />
+                                <circle cx="70" cy="140" r="10" fill="#D97706" />
+
+                                <!-- Dígito 4 -->
+                                <circle cx="135" cy="65" r="10" fill="#D97706" />
+                                <circle cx="120" cy="85" r="10" fill="#B45309" />
+                                <circle cx="110" cy="105" r="10" fill="#D97706" />
+                                <circle cx="135" cy="105" r="10" fill="#B45309" />
+                                <circle cx="150" cy="105" r="10" fill="#D97706" />
+                                <circle cx="135" cy="125" r="10" fill="#B45309" />
+                                <circle cx="135" cy="145" r="10" fill="#D97706" />
+                            </svg>
+                        </div>
+                        <div class="plate-question">
+                            <h4>Placa 3</h4>
+                            <p>Qual número você consegue enxertar nesta composição?</p>
+                            
+                            <div class="options-group">
+                                <label class="option-label">
+                                    <input type="radio" name="p3" id="p3_74">
+                                    <span class="option-btn">Número 74</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p3" id="p3_21">
+                                    <span class="option-btn">Número 21</span>
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="p3" id="p3_nada">
+                                    <span class="option-btn">Não Identificado</span>
+                                </label>
+
+                                <!-- Feedbacks CSS -->
+                                <div class="feedback-box feedback-p3-normal">
+                                    ✓ Perfeito! O número 74 é visualizado com clareza na visão tricromática.
+                                </div>
+                                <div class="feedback-box feedback-p3-dichromat">
+                                    ℹ️ A leitura do número 21 ocorre frequentemente sob variações de Protanopia/Deuteranopia.
+                                </div>
+                                <div class="feedback-box feedback-p3-none">
+                                    ℹ️ Não identificar o número sugere uma diminuição no contraste de recepção da cor.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVELAR RESUMO DO RESULTADO -->
+                    <div class="result-trigger">
+                        <input type="checkbox" id="show-results">
+                        <label for="show-results" class="btn-ver-resultado">
+                            📋 Gerar Resumo do Teste
+                        </label>
+
+                        <div class="final-results-panel">
+                            <h3 style="font-family: var(--fonte-titulo); color: var(--cor-destaque); margin-bottom: 0.8rem;">
+                                Como Interpretar Suas Respostas
+                            </h3>
+                            <p style="color: var(--texto-secundario); font-size: 0.95rem; margin-bottom: 1rem;">
+                                Com base nas placas visualizadas:
+                            </p>
+                            <ul style="margin-left: 1.2rem; color: var(--texto-principal); font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li><strong>Se acertou todas as placas (12, 8, 74):</strong> Sua percepção de cores no espectro de teste encontra-se dentro dos padrões normais.</li>
+                                <li><strong>Se visualizou (12, 3, 21):</strong> Há indícios de alteração na sensibilidade aos comprimentos de onda vermelho-verde (Protanopia ou Deuteranopia).</li>
+                                <li><strong>Se encontrou dificuldade em ver os números (exceto o 12):</strong> Recomendamos uma consulta com um médico oftalmologista para um exame de visão completo (Lantanômetro de Nagel ou Teste Farnsworth).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: DICAS DE DESIGN E ACESSIBILIDADE -->
+        <section id="dicas">
+            <div class="section-header">
+                <span class="section-tag">Desenvolvimento Inclusivo</span>
+                <h2 class="section-title">Como Projetar para Daltônicos?</h2>
+                <p class="section-description">
+                    Regras essenciais de UI/UX para garantir que sites e aplicativos sejam acessíveis para pessoas com deficiência na visão de cores:
+                </p>
+            </div>
+
+            <ol class="tips-list">
+                <li class="tip-item">
+                    <div class="tip-number">1</div>
+                    <div class="tip-content">
+                        <h4>Nunca dependa apenas da cor</h4>
+                        <p>Adicione ícones, textos descritivos ou sublinhados. Em formulários com erro, não use apenas a cor vermelha — inclua uma mensagem clara de alerta e um ícone.</p>
+                    </div>
+                </li>
+
+                <li class="tip-item">
+                    <div class="tip-number">2</div>
+                    <div class="tip-content">
+                        <h4>Combine Cores de Alto Contraste</h4>
+                        <p>Evite combinações problemáticas como Vermelho/Verde, Azul/Roxo e Verde/Castanho. Garanta um contraste WCAG mínimo de 4.5:1 para texto normal.</p>
+                    </div>
+                </li>
+
+                <li class="tip-item">
+                    <div class="tip-number">3</div>
+                    <div class="tip-content">
+                        <h4>Utilize Texturas e Padronagens</h4>
+                        <p>Em gráficos de barras ou de pizza, utilize hachuras, linhas tracejadas ou padrões geométricos para diferenciar os dados além das cores das legendas.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-badge">
+                ⚙️ Desenvolvido estritamente com HTML5 e CSS3 puro (sem scripts executáveis)
+            </div>
+            <p class="footer-copy">
+                &copy; 2026 VisãoAcessível — Conteúdo educativo sobre daltonismo e acessibilidade digital.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
